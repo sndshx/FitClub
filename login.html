@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Log In | FitClub</title>
+    <style>
+        .login__container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f1f5f9 0%, rgba(99, 102, 241, 0.05) 100%);
+            padding: 2rem 1rem;
+        }
+
+        .login__wrapper {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .login__card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+        }
+
+        .login__header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .login__header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-dark), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .login__header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .form__group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form__label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form__input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            font-family: "Poppins", sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            background-color: var(--white);
+        }
+
+        .form__input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            background-color: var(--white);
+        }
+
+        .form__input::placeholder {
+            color: var(--text-light);
+        }
+
+        .form__checkbox {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .checkbox__label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .checkbox__input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .forgot__password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .forgot__password:hover {
+            color: var(--primary-color-dark);
+        }
+
+        .login__btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-color-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .login__btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+            background: linear-gradient(135deg, var(--primary-color-dark), var(--primary-color));
+        }
+
+        .login__divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .login__divider::before,
+        .login__divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+
+        .login__divider span {
+            padding: 0 1rem;
+        }
+
+        .social__login {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social__btn {
+            flex: 1;
+            padding: 0.875rem;
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            background-color: var(--white);
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social__btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .login__footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .login__footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .login__footer a:hover {
+            color: var(--primary-color-dark);
+        }
+
+        .back__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back__link:hover {
+            color: var(--primary-color-dark);
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login__container">
+        <div class="login__wrapper">
+            <a href="index.html" class="back__link">
+                <i class="ri-arrow-left-line"></i>
+                Back to Home
+            </a>
+            <div class="login__card">
+                <div class="login__header">
+                    <h1>Welcome Back</h1>
+                    <p>Log in to your FitClub account</p>
+                </div>
+
+                <form>
+                    <div class="form__group">
+                        <label class="form__label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form__input" placeholder="Enter your email" required />
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="password">Password</label>
+                        <input type="password" id="password" class="form__input" placeholder="Enter your password" required />
+                    </div>
+
+                    <div class="form__checkbox">
+                        <label class="checkbox__label">
+                            <input type="checkbox" class="checkbox__input" />
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot__password">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="login__btn">Log In</button>
+                </form>
+
+                <div class="login__divider">
+                    <span>Or continue with</span>
+                </div>
+
+                <div class="social__login">
+                    <button type="button" class="social__btn">
+                        <i class="ri-google-fill"></i>
+                    </button>
+                    <button type="button" class="social__btn">
+                        <i class="ri-facebook-fill"></i>
+                    </button>
+                    <button type="button" class="social__btn">
+                        <i class="ri-apple-fill"></i>
+                    </button>
+                </div>
+
+                <div class="login__footer">
+                    Don't have an account? <a href="register.html">Create one now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="main.js"></script>
+</body>
+</html>
