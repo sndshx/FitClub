@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Create Account | FitClub</title>
+    <style>
+        .register__container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f1f5f9 0%, rgba(99, 102, 241, 0.05) 100%);
+            padding: 2rem 1rem;
+        }
+
+        .register__wrapper {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .register__card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+        }
+
+        .register__header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .register__header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-dark), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .register__header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .form__group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form__row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form__row .form__group {
+            margin-bottom: 0;
+        }
+
+        .form__label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form__input,
+        .form__select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            font-family: "Poppins", sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            background-color: var(--white);
+        }
+
+        .form__input:focus,
+        .form__select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form__input::placeholder {
+            color: var(--text-light);
+        }
+
+        .password__strength {
+            margin-top: 0.5rem;
+            height: 4px;
+            background-color: rgba(99, 102, 241, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .strength__bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
+            transition: all 0.3s ease;
+        }
+
+        .strength__text {
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            color: var(--text-light);
+        }
+
+        .terms__checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .checkbox__input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        .terms__text {
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .terms__text a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .terms__text a:hover {
+            color: var(--primary-color-dark);
+        }
+
+        .register__btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-color-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .register__btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+            background: linear-gradient(135deg, var(--primary-color-dark), var(--primary-color));
+        }
+
+        .register__divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .register__divider::before,
+        .register__divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+
+        .register__divider span {
+            padding: 0 1rem;
+        }
+
+        .social__login {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social__btn {
+            flex: 1;
+            padding: 0.875rem;
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            background-color: var(--white);
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social__btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .register__footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .register__footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .register__footer a:hover {
+            color: var(--primary-color-dark);
+        }
+
+        .back__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back__link:hover {
+            color: var(--primary-color-dark);
+            gap: 1rem;
+        }
+
+        @media (width <= 480px) {
+            .form__row {
+                grid-template-columns: 1fr;
+            }
+
+            .register__card {
+                padding: 2rem 1.5rem;
+            }
+
+            .register__header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register__container">
+        <div class="register__wrapper">
+            <a href="index.html" class="back__link">
+                <i class="ri-arrow-left-line"></i>
+                Back to Home
+            </a>
+            <div class="register__card">
+                <div class="register__header">
+                    <h1>Join FitClub</h1>
+                    <p>Start your fitness journey today</p>
+                </div>
+
+                <form>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label" for="firstName">First Name</label>
+                            <input type="text" id="firstName" class="form__input" placeholder="John" required />
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form__input" placeholder="Doe" required />
+                        </div>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form__input" placeholder="your@email.com" required />
+                    </div>
+
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label" for="age">Age</label>
+                            <input type="number" id="age" class="form__input" placeholder="25" min="18" max="120" required />
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="gender">Gender</label>
+                            <select id="gender" class="form__select" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="password">Password</label>
+                        <input type="password" id="password" class="form__input" placeholder="At least 8 characters" required />
+                        <div class="password__strength">
+                            <div class="strength__bar" style="width: 0%;"></div>
+                        </div>
+                        <p class="strength__text">Strength: <span id="strengthText">Weak</span></p>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" class="form__input" placeholder="Confirm your password" required />
+                    </div>
+
+                    <div class="terms__checkbox">
+                        <input type="checkbox" id="terms" class="checkbox__input" required />
+                        <label for="terms" class="terms__text">
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="register__btn">Create Account</button>
+                </form>
+
+                <div class="register__divider">
+                    <span>Or sign up with</span>
+                </div>
+
+                <div class="social__login">
+                    <button type="button" class="social__btn">
+                        <i class="ri-google-fill"></i>
+                    </button>
+                    <button type="button" class="social__btn">
+                        <i class="ri-facebook-fill"></i>
+                    </button>
+                    <button type="button" class="social__btn">
+                        <i class="ri-apple-fill"></i>
+                    </button>
+                </div>
+
+                <div class="register__footer">
+                    Already have an account? <a href="login.html">Log in here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password strength indicator
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.querySelector('.strength__bar');
+        const strengthText = document.getElementById('strengthText');
+
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            let text = 'Weak';
+            let color = '#ef4444';
+
+            if (password.length >= 8) strength += 25;
+            if (password.length >= 12) strength += 25;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 25;
+            if (/\d/.test(password)) strength += 15;
+            if (/[^a-zA-Z\d]/.test(password)) strength += 10;
+
+            if (strength < 25) {
+                text = 'Weak';
+                color = '#ef4444';
+            } else if (strength < 50) {
+                text = 'Fair';
+                color = '#f59e0b';
+            } else if (strength < 75) {
+                text = 'Good';
+                color = '#3b82f6';
+            } else {
+                text = 'Strong';
+                color = '#10b981';
+            }
+
+            strengthBar.style.width = strength + '%';
+            strengthBar.style.background = color;
+            strengthText.textContent = text;
+        });
+    </script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="main.js"></script>
+</body>
+</html>
